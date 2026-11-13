@@ -57,7 +57,8 @@ Options -Indexes
   RewriteRule ^(.+)$ $1/index.html [L]
 </IfModule>
 
-# 404: TR için kökteki sayfa, /en altı için public/en/.htaccess'teki ErrorDocument (gerçek 404 koduyla).
+# 404: dile ve bayi adresine göre doğru gövdeyi 404.php seçer (gerçek 404 koduyla). Alt dizinlere .htaccess
+# koymayın: LiteSpeed o dizinin adresine eğik çizgi ekler ve aşağıdaki kanonik kuralla sonsuz döngü oluşur.
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
@@ -69,7 +70,7 @@ Options -Indexes
   # BEGIN CSP
   # END CSP
 </IfModule>
-ErrorDocument 404 /404/index.html
+ErrorDocument 404 /404.php
 
 # Önbellek: hash'li Vite çıktısı (js, css, yazı tipleri) 1 yıl immutable, HTML her seferinde doğrulanır, görseller 7 gün,
 # sitemap/robots/manifest 1 saat (hash'siz, build ile değişir).

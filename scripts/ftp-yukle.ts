@@ -6,6 +6,7 @@ import { Client } from "basic-ftp";
 // (FTP_SUNUCU, FTP_KULLANICI, FTP_SIFRE, FTP_DIZIN). Önce `npm run build` ve `npm run check:yayin` koşmuş olmalıdır; `npm run yayin` üçünü sırayla yapar.
 
 const kok = resolve(process.argv[2] ?? "build/client");
+const KALDIRILANLAR = ["en/.htaccess", "bayilerimiz/.htaccess", "en/locations/.htaccess"] as const;
 const envDosyasi = resolve(".env.yayin");
 
 try {
@@ -52,6 +53,16 @@ try {
   const yerel = new Set(await readdir(resolve(kok, "assets")));
   const eskiler = (await istemci.list(`${dizin}assets`)).filter((d) => d.isFile && !yerel.has(d.name));
   for (const d of eskiler) await istemci.remove(`${dizin}assets/${d.name}`);
+
+  // Artık üretilmeyen ama sunucuda kalmış dosyalar. Alt dizin .htaccess'leri LiteSpeed'de yönlendirme döngüsü yaratır.
+  for (const ad of KALDIRILANLAR) {
+    try {
+      await istemci.remove(`${dizin}${ad}`);
+      console.log(`kaldırıldı: ${ad}`);
+    } catch {
+      // Dosya zaten yok.
+    }
+  }
 
   // Panelden zip açınca izinler 777/666 kalabiliyor; yüklenen her şey dizinde 755, dosyada 644 yapılır.
   let izinHatasi = 0;
