@@ -12,8 +12,8 @@ export const SITE = {
     gorunen: "+90 533 616 37 54",
   },
   whatsapp: {
-    numara: "905406440202",
-    gorunen: "+90 540 644 02 02",
+    numara: "905336163754",
+    gorunen: "+90 533 616 37 54",
     dogrulandi: true,
   },
   adres: {
