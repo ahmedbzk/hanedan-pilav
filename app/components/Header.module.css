@@ -20,17 +20,31 @@
 .kompakt .sacak-ic{transform:translateY(calc(var(--kisalt) / 2))}
 .kompakt .logo img{transform:scale(.8)}
 
-@media (max-width:1279px){
-  .tel-no{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-  .tel{width:44px;justify-content:center;border:2px solid var(--kara);border-radius:var(--r-dugme);padding-top:0}
+/* Toplu yemek bağlantısı da sığsın diye numara her genişlikte yalnız ekran okuyucuya okunur; telefon simgeli düğme olarak kalır. */
+.tel-no{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.tel{width:44px;justify-content:center;border:2px solid var(--kara);border-radius:var(--r-dugme);padding-top:0}
+/* Tek kart görünümü, iki ayrı bağlantı. */
+.ikili{display:inline-flex;align-items:stretch;min-height:44px;background:var(--kara);color:var(--sari);border-radius:var(--r-dugme);box-shadow:0 3px 0 rgba(21,21,21,.3);font:750 13px/1 var(--slab);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.ikili a{display:inline-flex;align-items:center;padding:3px 12px 0}
+.ikili a:first-child{padding-left:16px}
+.ikili a:last-child{padding-right:16px}
+.ikili a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.ikili a:focus-visible{outline-color:var(--sari);outline-offset:-4px}
+.ayrac{display:inline-flex;align-items:center;padding-top:3px;font-size:16px;font-weight:400;color:rgba(244,194,13,.5)}
+.teklif-kisa{display:none}
+@media (max-width:1439px){
+  .teklif-uzun{display:none}
+  .teklif-kisa{display:inline}
 }
-@media (max-width:1099px){
+@media (max-width:1279px){
   .nav,.sag .dil{display:none}
   :global(.js) .menu-ac{display:inline-flex}
   .logo img{height:52px}
 }
+@media (max-width:699px){
+  .sag .ikili{display:none}
+}
 @media (max-width:639px){
-  .sag .cta{display:none}
   .logo img{height:46px}
   .kanvas{background:repeating-linear-gradient(90deg,var(--sari) 0 28px,var(--emaye) 28px 56px)}
 }

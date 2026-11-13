@@ -27,6 +27,8 @@ export const en: Sozluk = {
     galeri: "Gallery",
     iletisim: "Contact",
     bayilik: "Become a Franchisee",
+    topluYemek: "Catering Order",
+    topluYemekKisa: "Catering",
   },
   wa: {
     etiket: "Chat on WhatsApp",

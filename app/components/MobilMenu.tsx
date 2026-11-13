@@ -7,7 +7,7 @@ import { SITE } from "~/content/site.ts";
 import { usePaths, useT } from "~/i18n/index.ts";
 import { cx } from "~/lib/cx.ts";
 import { TEL_HREF, saatMetni, waHref } from "~/lib/iletisim.ts";
-import { bayilikYolu } from "~/lib/rotalar.ts";
+import { bayilikYolu, teklifYolu } from "~/lib/rotalar.ts";
 import { Buton } from "./Buton.tsx";
 import { Ikon } from "./Ikon.tsx";
 import { LangSwitch } from "./LangSwitch.tsx";
@@ -16,7 +16,7 @@ import s from "./MobilMenu.module.css";
 import { NAV_ANAHTARLARI } from "./nav.ts";
 import { WaMini } from "./WhatsApp.tsx";
 
-const GENIS_EKRAN = "(min-width:1100px)";
+const GENIS_EKRAN = "(min-width:1280px)";
 
 function odaklanabilirler(kok: HTMLElement): HTMLElement[] {
   return Array.from(kok.querySelectorAll<HTMLElement>("a[href],button:not([disabled])")).filter(
@@ -119,9 +119,14 @@ export function MobilMenu({ acik, kapat }: Props) {
             ))}
           </ul>
         </nav>
-        <Buton to={bayilikYolu(dil)} className={s.cta} onClick={linkKapat}>
-          {t.nav.bayilik}
-        </Buton>
+        <div className={s.ctalar}>
+          <Buton to={teklifYolu(dil)} className={s.cta} onClick={linkKapat}>
+            {t.nav.topluYemek}
+          </Buton>
+          <Buton to={bayilikYolu(dil)} varyant="emaye" className={s.cta} onClick={linkKapat}>
+            {t.nav.bayilik}
+          </Buton>
+        </div>
         <div className={s.alt}>
           <a href={TEL_HREF}>
             <Ikon ikon={PhoneIcon} />

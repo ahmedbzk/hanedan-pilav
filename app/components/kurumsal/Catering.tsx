@@ -1,6 +1,8 @@
 import { BuildingsIcon } from "@phosphor-icons/react/Buildings";
 import { CalendarCheckIcon } from "@phosphor-icons/react/CalendarCheck";
-import { ForkKnifeIcon } from "@phosphor-icons/react/ForkKnife";
+import { HandHeartIcon } from "@phosphor-icons/react/HandHeart";
+import { HandsPrayingIcon } from "@phosphor-icons/react/HandsPraying";
+import { UsersThreeIcon } from "@phosphor-icons/react/UsersThree";
 import { galeriGorseli } from "~/components/anasayfa/yardimci.ts";
 import { Bolum } from "~/components/Bolum.tsx";
 import { Buton } from "~/components/Buton.tsx";
@@ -12,8 +14,10 @@ import { CATERING_CAPASI, teklifYolu } from "~/lib/rotalar.ts";
 import s from "./Catering.module.css";
 
 const ALANLAR = [
+  { anahtar: "gun", ikon: UsersThreeIcon },
+  { anahtar: "mevlut", ikon: HandsPrayingIcon },
+  { anahtar: "cenaze", ikon: HandHeartIcon },
   { anahtar: "kurumsal", ikon: BuildingsIcon },
-  { anahtar: "toplu", ikon: ForkKnifeIcon },
   { anahtar: "organizasyon", ikon: CalendarCheckIcon },
 ] as const;
 

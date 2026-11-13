@@ -6,8 +6,7 @@ import { SITE } from "~/content/site.ts";
 import { usePaths, useT } from "~/i18n/index.ts";
 import { cx } from "~/lib/cx.ts";
 import { TEL_HREF } from "~/lib/iletisim.ts";
-import { bayilikYolu } from "~/lib/rotalar.ts";
-import { Buton } from "./Buton.tsx";
+import { bayilikYolu, teklifYolu } from "~/lib/rotalar.ts";
 import s from "./Header.module.css";
 import { Ikon } from "./Ikon.tsx";
 import { LangSwitch } from "./LangSwitch.tsx";
@@ -65,9 +64,17 @@ export function Header() {
                 <span className="sr">{t.genel.telSr}</span>
                 <span className={s.telNo}>{SITE.telefon.gorunen}</span>
               </a>
-              <Buton to={bayilikYolu(dil)} varyant="kara" kucuk className={s.cta}>
-                {t.nav.bayilik}
-              </Buton>
+              {/* Tek kart görünümünde iki ayrı bağlantı: toplu yemek teklif formu ve şube başvurusu. */}
+              <div className={s.ikili} data-varyant="kara">
+                <Link to={teklifYolu(dil)}>
+                  <span className={s.teklifUzun}>{t.nav.topluYemek}</span>
+                  <span className={s.teklifKisa}>{t.nav.topluYemekKisa}</span>
+                </Link>
+                <span className={s.ayrac} aria-hidden="true">
+                  /
+                </span>
+                <Link to={bayilikYolu(dil)}>{t.nav.bayilik}</Link>
+              </div>
               <button
                 ref={menuButonRef}
                 className={s.menuAc}

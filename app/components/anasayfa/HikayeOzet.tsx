@@ -12,7 +12,7 @@ export function HikayeOzet() {
   const { dil, yol } = usePaths();
   const ilkeler = [m.ilkeler.lezzet, m.ilkeler.hijyen, m.ilkeler.sureklilik];
   return (
-    <Bolum baslikId="hikaye-baslik" ustBoslukYok>
+    <Bolum baslikId="hikaye-baslik">
       <div className={s.izgara}>
         <Gorsel className={s.foto} oran="4:5" {...galeriGorseli("tabakta-pilav", dil)} sizes="(max-width: 899px) 100vw, 520px" />
         <div className={s.metin}>

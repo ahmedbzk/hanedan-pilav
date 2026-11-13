@@ -20,6 +20,8 @@ export const tr = {
     galeri: "Galeri",
     iletisim: "İletişim",
     bayilik: "Şube Başvurusu",
+    topluYemek: "Toplu Yemek Siparişi",
+    topluYemekKisa: "Toplu Yemek",
   },
   wa: {
     etiket: "WhatsApp’tan yazın",

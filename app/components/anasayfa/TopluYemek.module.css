@@ -1,0 +1,17 @@
+.ust{max-width:46em;padding-right:var(--fab-serit)}
+.ust h2{margin-top:14px;color:var(--sari)}
+.giris{margin-top:18px;font-size:18px;line-height:1.6;color:var(--soluk);max-width:40em;text-wrap:pretty}
+.liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:clamp(32px,4vw,52px)}
+.kart{display:grid;grid-template-rows:auto auto 1fr;gap:10px;padding:clamp(20px,2vw,26px);border:1px solid rgba(244,194,13,.32);border-radius:var(--r-plaka);background:rgba(244,194,13,.05)}
+.ikon{width:32px;height:32px;color:var(--sari)}
+.kart h3{font:750 clamp(21px,1.7vw,24px)/1.1 var(--slab);color:var(--emaye)}
+.kart p{font-size:15px;line-height:1.55;color:var(--soluk);text-wrap:pretty}
+.eylemler{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(32px,4vw,48px)}
+.tel{font-size:16px;color:var(--soluk)}
+.tel a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:4px;font:750 18px/1 var(--slab);letter-spacing:.03em;color:var(--sari)}
+.tel a:hover{text-decoration:underline;text-underline-offset:3px}
+.tel :global(.ikon){width:20px;height:20px}
+@media (max-width:639px){
+  .eylem{width:100%}
+  .tel{padding-right:var(--fab-serit)}
+}

@@ -6,7 +6,12 @@ const SAYFALAR = [
   {
     yol: "/",
     baslik: /^Hanedan Pilav · Tavuklu nohutlu pilav, 1998’den beri$/,
-    aciklama: /Günlük 1 ton üretim kapasitesi/,
+    aciklama: /Gün, mevlüt, cenaze ve kurumsal toplu yemek/,
+    toplu: {
+      alanlar: ["Gün yemekleri", "Mevlüt yemekleri", "Cenaze ve taziye yemekleri", "Kurumsal toplu yemek", "Davet ve organizasyonlar"],
+      eylem: "Toplu Yemek Teklifi Al",
+      header: "Toplu Yemek Siparişi",
+    },
     bayilik: { ad: "Şube Başvurusu", yol: "/bayilerimiz#bayimiz-olun" },
     teklif: { ad: "Toplu Yemek Teklifi", yol: "/iletisim?konu=catering" },
     hizmetler: ["/bayilerimiz#bayimiz-olun", "/kurumsal#catering", "/bayilerimiz"],
@@ -20,6 +25,11 @@ const SAYFALAR = [
     yol: "/en",
     baslik: /^Hanedan Pilav · Chicken and chickpea pilaf since 1998$/,
     aciklama: /chicken and chickpea pilaf in Istanbul since 1998/,
+    toplu: {
+      alanlar: ["Home gatherings (gün)", "Mevlid meals", "Funeral and condolence meals", "Corporate catering", "Events and invitations"],
+      eylem: "Get a Catering Quote",
+      header: "Catering Order",
+    },
     bayilik: { ad: "Become a Franchisee", yol: "/en/locations#become-a-franchisee" },
     teklif: { ad: "Get a Catering Quote", yol: "/en/contact?topic=catering" },
     hizmetler: ["/en/locations#become-a-franchisee", "/en/about#catering", "/en/locations"],
@@ -35,6 +45,7 @@ const BOLUMLER = [
   "acilis-baslik",
   "kunye-baslik",
   "hizmet-baslik",
+  "toplu-yemek-baslik",
   "hikaye-baslik",
   "bayi-baslik",
   "galeri-baslik",
@@ -45,7 +56,7 @@ const bolum = (id: (typeof BOLUMLER)[number]) => `main section[aria-labelledby="
 
 for (const s of SAYFALAR) {
   test.describe(s.yol, () => {
-    test("meta, tek h1, yedi bölüm referans sırasıyla ve atlamasız başlık hiyerarşisi", async ({ page }) => {
+    test("meta, tek h1, sekiz bölüm referans sırasıyla ve atlamasız başlık hiyerarşisi", async ({ page }) => {
       await page.goto(s.yol);
       await expect(page).toHaveTitle(s.baslik);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", s.aciklama);
@@ -113,6 +124,35 @@ for (const s of SAYFALAR) {
       await expect(page).toHaveURL((url) => `${url.pathname}${url.search}` === s.teklif.yol);
       await expect(page.locator("select[name=konu]")).toHaveValue("catering");
     });
+
+    test("toplu yemek bölümü: gün, mevlüt, cenaze dahil beş alan ve teklif bağlantısı", async ({ page }) => {
+      await page.goto(s.yol);
+      const toplu = page.locator(bolum("toplu-yemek-baslik"));
+      await expect(toplu.locator("h3")).toHaveText([...s.toplu.alanlar]);
+      await expect(toplu.getByRole("link", { name: s.toplu.eylem, exact: true })).toHaveAttribute("href", s.teklif.yol);
+      await expect(toplu.locator('a[href^="tel:"]')).toHaveAttribute("href", "tel:+905336163754");
+    });
+
+    for (const [genislik, gorunur] of [[1440, true], [1280, true], [1024, true], [700, true], [699, false], [390, false]] as const) {
+      test(`${genislik}px: header toplu yemek düğmesi ${gorunur ? "görünür, taşma yok" : "gizli, menüde var"}`, async ({ page }) => {
+        await page.setViewportSize({ width: genislik, height: 900 });
+        await page.goto(s.yol);
+        const dugme = page.locator(`header a[href="${s.teklif.yol}"]`);
+        if (gorunur) {
+          await expect(dugme).toBeVisible();
+          if (genislik >= 1440) await expect(dugme).toHaveAccessibleName(s.toplu.header);
+          const [sag, sinir] = await page.locator("header [class*=sag]").evaluate((el) => {
+            const ic = el.parentElement!;
+            return [el.getBoundingClientRect().right, ic.getBoundingClientRect().right - parseFloat(getComputedStyle(ic).paddingRight)];
+          });
+          expect(sag).toBeLessThanOrEqual(sinir + 1);
+        } else {
+          await expect(dugme).toBeHidden();
+          await page.locator("header button[aria-controls=mobil-menu]").click();
+          await expect(page.locator("#mobil-menu").getByRole("link", { name: s.toplu.header, exact: true })).toHaveAttribute("href", s.teklif.yol);
+        }
+      });
+    }
 
     test("galeri şeridinde dört kare", async ({ page }) => {
       await page.goto(s.yol);

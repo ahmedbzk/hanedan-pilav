@@ -6,7 +6,7 @@ const tr = {
   meta: {
     baslik: `Hanedan Pilav · Tavuklu nohutlu pilav, ${yilEki(KURULUS_YILI, "den")} beri`,
     aciklama:
-      `Hanedan Pilav ${yilEki(KURULUS_YILI, "den")} beri İstanbul’da tavuklu nohutlu pilav pişiriyor. Günlük ${kapasiteTr(" ")} üretim kapasitesi, şubelerimiz, şube açma ve toplu yemek hizmeti.`,
+      `Hanedan Pilav ${yilEki(KURULUS_YILI, "den")} beri İstanbul’da tavuklu nohutlu pilav pişiriyor. Gün, mevlüt, cenaze ve kurumsal toplu yemek siparişi, şubeler, şube açma.`,
   },
   acilis: {
     baslikBas: `Tavuklu nohutlu pilavda ${yilEki(KURULUS_YILI, "den")} beri`,
@@ -32,12 +32,42 @@ const tr = {
     },
     catering: {
       baslik: "Toplu yemek ve organizasyon",
-      metin: "Kurumsal firmalara ve organizasyonlara, yüksek üretim kapasitesiyle profesyonel ve güvenilir hizmet.",
+      metin: "Gün, mevlüt ve cenaze yemeklerinden kurumsal toplu yemeğe, yüksek üretim kapasitesiyle güvenilir hizmet.",
     },
     bayiler: {
       baslik: "Şubelerimizi bulun",
       metin: "Size en yakın Hanedan Pilav şubesini bulun.",
     },
+  },
+  topluYemek: {
+    etiket: "Toplu yemek",
+    baslik: "Kalabalık sofralarınıza kazan kazan pilav.",
+    giris:
+      "Gün yemeğinden mevlüde, taziyeden firma yemeğine kadar misafirleriniz için pilavı biz pişirelim. Tarihi ve kişi sayısını yazın, size teklifimizi iletelim.",
+    alanlar: {
+      gun: {
+        baslik: "Gün yemekleri",
+        metin: "Kadınlar arasında yapılan günler, kabul günleri ve ev davetleri için sıcak, bol porsiyon pilav.",
+      },
+      mevlut: {
+        baslik: "Mevlüt yemekleri",
+        metin: "Mevlüt ve dua sonrasında misafirlerinize ikram için, kişi sayınıza göre hazırlanır.",
+      },
+      cenaze: {
+        baslik: "Cenaze ve taziye yemekleri",
+        metin: "Acı gününüzde sofra derdini size bırakmayın; taziye yemeğinizi biz hazırlayalım.",
+      },
+      kurumsal: {
+        baslik: "Kurumsal toplu yemek",
+        metin: `Firmalara ve kurumlara, günlük ${kapasiteTr()} üretim kapasitemizle toplu yemek hizmeti.`,
+      },
+      davet: {
+        baslik: "Davet ve organizasyonlar",
+        metin: "Açılış, hayır yemeği ve aklınıza gelen her türlü kalabalık davet için.",
+      },
+    },
+    eylem: "Toplu Yemek Teklifi Al",
+    telefonOnce: "ya da hemen arayın:",
   },
   hikaye: {
     etiket: "Kurumsal",
@@ -79,7 +109,7 @@ const en: AnasayfaSozluk = {
   meta: {
     baslik: `Hanedan Pilav · Chicken and chickpea pilaf since ${KURULUS_YILI}`,
     aciklama:
-      `Hanedan Pilav has cooked Turkish chicken and chickpea pilaf in Istanbul since ${KURULUS_YILI}. Locations across the city, franchise opportunities, and catering.`,
+      `Hanedan Pilav has cooked chicken and chickpea pilaf in Istanbul since ${KURULUS_YILI}. Catering for gatherings, mevlid, funerals and companies; franchising.`,
   },
   acilis: {
     baslikBas: "Chicken and chickpea pilaf, made the same way",
@@ -104,12 +134,42 @@ const en: AnasayfaSozluk = {
     },
     catering: {
       baslik: "Catering and events",
-      metin: "Professional, reliable catering for companies and large events, backed by high production capacity.",
+      metin: "From home gatherings, mevlid and funeral meals to corporate catering, backed by high production capacity.",
     },
     bayiler: {
       baslik: "Find a location",
       metin: "Find the Hanedan Pilav location nearest you.",
     },
+  },
+  topluYemek: {
+    etiket: "Catering",
+    baslik: "Pilaf by the pot for every gathering.",
+    giris:
+      "From home gatherings to mevlid ceremonies, condolence meals to company lunches, let us cook the pilaf for your guests. Tell us the date and headcount and we will send you a quote.",
+    alanlar: {
+      gun: {
+        baslik: "Home gatherings (gün)",
+        metin: "Hot, generous pilaf for women’s gün gatherings, open house days and home invitations.",
+      },
+      mevlut: {
+        baslik: "Mevlid meals",
+        metin: "Prepared for your headcount, to serve your guests after a mevlid or prayer gathering.",
+      },
+      cenaze: {
+        baslik: "Funeral and condolence meals",
+        metin: "In a time of loss, leave the table to us; we prepare the condolence meal for you.",
+      },
+      kurumsal: {
+        baslik: "Corporate catering",
+        metin: `Catering for companies and institutions, backed by ${kapasiteEn()} of daily production capacity.`,
+      },
+      davet: {
+        baslik: "Events and invitations",
+        metin: "Openings, charity meals and any other large gathering you have in mind.",
+      },
+    },
+    eylem: "Get a Catering Quote",
+    telefonOnce: "or call us now:",
   },
   hikaye: {
     etiket: "About us",
