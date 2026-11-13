@@ -33,11 +33,11 @@ Options -Indexes
   # HTTP -> HTTPS yönlendirmesini isimtescil'in önündeki vekil yapar. Vekil isteği sunucuya HTTPS bilgisi
   # olmadan ilettiği için burada HTTPS zorlamak sonsuz 301 döngüsü yaratır; bu kural bilerek yoktur.
 
-  # Eski WordPress adresleri.
-  RewriteRule ^about-us/?$ /kurumsal [R=301,L]
-  RewriteRule ^contact/?$ /iletisim [R=301,L]
-  RewriteRule ^menu/?$ /kurumsal#catering [R=301,L,NE]
-  RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
+  # Eski WordPress adresleri. Hedef mutlak https: göreli hedefte sunucu http:// üretir ve vekil bir 302 adımı daha ekler.
+  RewriteRule ^about-us/?$ https://%{HTTP_HOST}/kurumsal [R=301,L]
+  RewriteRule ^contact/?$ https://%{HTTP_HOST}/iletisim [R=301,L]
+  RewriteRule ^menu/?$ https://%{HTTP_HOST}/kurumsal#catering [R=301,L,NE]
+  RewriteRule ^sitemap_index\.xml$ https://%{HTTP_HOST}/sitemap.xml [R=301,L]
   RewriteRule ^(?:hello-world(?:/.*)?|category(?:/.*)?|feed(?:/.*)?|wp-admin.*|wp-login\.php|wp-content/.*|wp-includes/.*|xmlrpc\.php)$ - [G,L]
 
   # Kaynak haritaları kapalı.

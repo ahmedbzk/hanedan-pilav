@@ -57,6 +57,18 @@ beklenen_durum "/en/about" 200 "/en/about yönlendirmesiz 200"
 beklenen_durum "/" 200 "anasayfa 200"
 yonlendirme "/kurumsal/" "/kurumsal" "/kurumsal/ -> /kurumsal"
 yonlendirme "/en/about/" "/en/about" "/en/about/ -> /en/about"
+# Kendi .htaccess'i olan dizinler (en, bayilerimiz, en/locations) DirectorySlash döngüsüne açıktır.
+yonlendirme "/en/" "/en" "/en/ -> /en"
+yonlendirme "/bayilerimiz/" "/bayilerimiz" "/bayilerimiz/ -> /bayilerimiz"
+yonlendirme "/en/locations/" "/en/locations" "/en/locations/ -> /en/locations"
+
+echo "== Site haritasındaki her adres yönlendirmesiz 200"
+haritadakiler="$(curl -s --max-time 20 ${KIMLIK[@]+"${KIMLIK[@]}"} "$TABAN/sitemap.xml" | grep -oE '<loc>[^<]+' | sed 's/<loc>//')"
+if [[ -z "$haritadakiler" ]]; then hata "sitemap.xml içinde adres bulunamadı"; fi
+for u in $haritadakiler; do
+  y="/${u#*://*/}"
+  beklenen_durum "$y" 200 "sitemap $y"
+done
 for y in "//evil.example/" "/x//" "//evil.example/index.html"; do
   k="$(curl -s -I --max-time 20 ${KIMLIK[@]+"${KIMLIK[@]}"} --path-as-is "$TABAN$y" | tr -d '\r' | awk 'tolower($1)=="location:" {print $2; exit}')"
   if [[ -z "$k" || "$k" == "$TABAN"/* ]]; then ok "açık yönlendirme yok: $y (${k:-yönlendirme yok})"; else hata "açık yönlendirme: $y -> $k"; fi

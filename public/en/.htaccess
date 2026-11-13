@@ -1,3 +1,9 @@
 # /en altındaki var olmayan adresler İngilizce 404 sayfasıyla, gerçek 404 koduyla yanıtlanır.
-# Yalnız ErrorDocument içerir; kök .htaccess'teki rewrite kuralları bu dizinde de geçerli kalır.
+# Kök .htaccess'teki rewrite kuralları bu dizinde de geçerli kalır.
 ErrorDocument 404 /en/404/index.html
+
+# LiteSpeed, kendi .htaccess'i olan dizinlere kökteki DirectorySlash Off ayarını taşımaz. Bu satır olmadan
+# /en -> /en/ -> /en sonsuz yönlendirme döngüsüne girer.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
