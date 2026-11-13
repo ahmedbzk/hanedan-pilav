@@ -1,6 +1,7 @@
 import { Kap } from "~/components/Bolum.tsx";
 import { IletisimFormu } from "~/components/form/IletisimFormu.tsx";
 import { Bilgiler } from "~/components/iletisim/Bilgiler.tsx";
+import { KonumHaritasi } from "~/components/iletisim/KonumHaritasi.tsx";
 import { Yonlendirme } from "~/components/iletisim/Yonlendirme.tsx";
 import { SayfaBasligi } from "~/components/SayfaBasligi.tsx";
 import { iletisimSozluk, useIletisim } from "~/i18n/iletisim.ts";
@@ -34,6 +35,11 @@ export default function Iletisim() {
         </Kap>
       </section>
       <Yonlendirme />
+      <div className={s.harita}>
+        <Kap>
+          <KonumHaritasi />
+        </Kap>
+      </div>
     </>
   );
 }

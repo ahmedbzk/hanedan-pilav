@@ -9,4 +9,5 @@
 .dugme:hover{background:var(--sari-acik)}
 .dugme:focus-visible{outline:3px solid var(--emaye);outline-offset:3px}
 .dugmeIkon{width:20px;height:20px}
+@media (min-width:768px){.cerceve{aspect-ratio:auto;height:450px}}
 .not{max-width:30em;font-size:13px;line-height:1.5;color:var(--soluk)}

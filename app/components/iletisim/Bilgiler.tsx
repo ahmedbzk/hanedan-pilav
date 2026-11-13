@@ -15,7 +15,6 @@ import { useIletisim } from "~/i18n/iletisim.ts";
 import { cx } from "~/lib/cx.ts";
 import { TEL_HREF, YOL_TARIFI, saatMetni, waHref } from "~/lib/iletisim.ts";
 import s from "./Bilgiler.module.css";
-import { KonumHaritasi } from "./KonumHaritasi.tsx";
 
 type SatirProps = { ikon: Icon | "wa"; etiket: string; ton?: "wa" | "insta"; children: ReactNode };
 
@@ -82,7 +81,6 @@ export function Bilgiler() {
           </a>
         </Satir>
       </dl>
-      <KonumHaritasi />
     </div>
   );
 }
