@@ -122,7 +122,7 @@ export function KurucuVideo() {
             ))}
           </ol>
           <div className={s.eylemler}>
-            <Buton to={bayilikYolu(dil)} varyant="kara">
+            <Buton to={bayilikYolu(dil)}>
               {t.nav.bayilik}
             </Buton>
             <MetinLink to={yol("iletisim")}>{m.iletisim}</MetinLink>

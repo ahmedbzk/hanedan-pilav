@@ -19,6 +19,7 @@ const SAYFALAR = [
     bayiBul: { ad: "En Yakın Şubeyi Bul", yol: "/bayilerimiz" },
     galeri: { ad: "Tüm galeri", yol: "/galeri", serit: "Galeri şeridi" },
     pin: "Merkez · Sultangazi",
+    taze: "Her gün taze",
     wa: "WhatsApp’tan yazın",
   },
   {
@@ -37,6 +38,7 @@ const SAYFALAR = [
     bayiBul: { ad: "Find a Location", yol: "/en/locations" },
     galeri: { ad: "Full gallery", yol: "/en/gallery", serit: "Gallery strip" },
     pin: "HQ · Sultangazi",
+    taze: "Fresh every day",
     wa: "Chat on WhatsApp",
   },
 ] as const;
@@ -85,7 +87,7 @@ for (const s of SAYFALAR) {
       const kunye = page.locator(bolum("kunye-baslik")).locator("dl");
       await expect(kunye.locator("dt")).toHaveCount(4);
       await expect(kunye).toContainText("1998");
-      await expect(kunye).toContainText("Her gün taze");
+      await expect(kunye).toContainText(s.taze);
       await expect(kunye).toContainText("Sultangazi");
     });
 
