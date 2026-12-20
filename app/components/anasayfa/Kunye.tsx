@@ -8,7 +8,7 @@ export function Kunye() {
   const m = useAnasayfa().kunye;
   const kalemler = [
     { etiket: m.kurulus, deger: String(SITE.kurulusYili) },
-    { etiket: m.kapasite, deger: m.kapasiteDeger(SITE.uretimKapasitesi.miktar) },
+    { etiket: m.taze, deger: m.tazeDeger },
     { etiket: m.ag, deger: m.agDeger },
     { etiket: m.merkez, deger: SITE.adres.ilce, yerel: true },
   ];

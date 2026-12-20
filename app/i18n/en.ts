@@ -1,4 +1,4 @@
-import { KURULUS_YILI, kapasiteEn } from "./olgular.ts";
+import { KURULUS_YILI } from "./olgular.ts";
 import type { Sozluk } from "./tr.ts";
 
 function saat12(hhmm: string): string {
@@ -42,7 +42,7 @@ export const en: Sozluk = {
   alt: {
     slogan: "Lezzet Hanedanlığı",
     cumle: "pilaf restaurants, franchising, and catering.",
-    olgular: [`Since ${KURULUS_YILI}`, `${kapasiteEn()} a day`.replace(/^./, (h) => h.toUpperCase()), "Locations across Istanbul"],
+    olgular: [`Since ${KURULUS_YILI}`, "Fresh every day", "Locations across Istanbul"],
     merkez: "Headquarters",
     yolTarifi: "Directions",
     sayfalar: "Pages",

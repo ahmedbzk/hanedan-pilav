@@ -6,7 +6,6 @@ export const SITE = {
   // Google Search Console HTML etiketi doğrulaması; etiket kalkarsa sahiplik düşer.
   googleDogrulama: "D3reYWmE2JXgTKDwPRFcpePw445vPNmxJtQfV7nF-_4",
   kurulusYili: 1998,
-  uretimKapasitesi: { miktar: 1, birim: "ton", periyot: "gunluk" },
   telefon: {
     e164: "+905336163754",
     gorunen: "+90 533 616 37 54",

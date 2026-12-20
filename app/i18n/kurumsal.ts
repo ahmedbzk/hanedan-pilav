@@ -1,12 +1,12 @@
 import type { Dil } from "~/lib/rotalar.ts";
 import { useLang } from "./index.ts";
-import { KURULUS_YILI, kapasiteEn, kapasiteTr, metrikTon, yilEki } from "./olgular.ts";
+import { KURULUS_YILI, yilEki } from "./olgular.ts";
 
 const tr = {
   meta: {
     baslik: "Kurumsal: pilav üretimi ve toplu yemek · Hanedan Pilav",
     aciklama:
-      `${yilEki(KURULUS_YILI, "den")} bu yana Sultangazi’deki mutfağımızda günlük ${kapasiteTr(" ")} üretim kapasitesi, titiz hijyen standartları ve firmalara toplu yemek, catering hizmeti.`,
+      `${yilEki(KURULUS_YILI, "den")} bu yana Sultangazi’deki mutfağımızda her gün taze pişirilen pilav, titiz hijyen standartları ve firmalara toplu yemek, catering hizmeti.`,
   },
   baslik: {
     etiket: "Kurumsal",
@@ -16,14 +16,14 @@ const tr = {
   hikaye: {
     baslik: "Geleneksel Lezzet, Güvenilir Operasyon ve Kurumsal Gelecek",
     paragraflar: [
-      "1998 yılında temelleri atılan Hanedan Pilav, geleneksel lezzet anlayışını modern üretim standartlarıyla birleştirerek gıda sektöründe köklü bir güven markası haline gelmiştir. Günlük 1 tonluk üretim kapasitemiz ve İstanbul genelini kapsayan güçlü lojistik ağımız sayesinde; kurumsal firmalara, toplu organizasyonlara ve şube iş ortaklarımıza profesyonel, sürdürülebilir ve yüksek kalite standartlarında çözümler sunuyoruz. Lezzet, hijyen ve operasyonel sürekliliği ön planda tutan iş modelimizle; yatırımcılarımıza ve iş ortaklarımıza İstanbul genelinde güvenilir, verimli ve uzun vadeli bir iş ortaklığı deneyimi sağlamaya devam ediyoruz.",
+      "1998 yılında temelleri atılan Hanedan Pilav, geleneksel lezzet anlayışını modern üretim standartlarıyla birleştirerek gıda sektöründe köklü bir güven markası haline gelmiştir. Her gün taze pişirdiğimiz pilavımız ve İstanbul genelini kapsayan güçlü lojistik ağımız sayesinde; kurumsal firmalara, toplu organizasyonlara ve şube iş ortaklarımıza profesyonel, sürdürülebilir ve yüksek kalite standartlarında çözümler sunuyoruz. Lezzet, hijyen ve operasyonel sürekliliği ön planda tutan iş modelimizle; yatırımcılarımıza ve iş ortaklarımıza İstanbul genelinde güvenilir, verimli ve uzun vadeli bir iş ortaklığı deneyimi sağlamaya devam ediyoruz.",
     ],
     kunye: {
       baslik: "Kısaca Hanedan Pilav",
       kurulus: "Kuruluş",
       merkez: "Merkez",
-      kapasite: "Günlük üretim kapasitesi",
-      kapasiteDeger: (miktar: number) => `${miktar}\u00a0ton`,
+      taze: "Günlük pişirilen pilav",
+      tazeDeger: "Her gün taze",
       hizmetAlani: "Hizmet alanı",
       hizmetAlaniDeger: "İstanbul geneli",
     },
@@ -33,7 +33,7 @@ const tr = {
     maddeler: {
       uretim: {
         baslik: "Yüksek kapasiteli üretim",
-        metin: `Günlük ${kapasiteTr()} üretim kapasitemiz, şubelerimizin ve toplu yemek siparişlerinin ihtiyacını birlikte karşılar.`,
+        metin: "Üretim kapasitemiz, şubelerimizin ve toplu yemek siparişlerinin ihtiyacını birlikte karşılar.",
       },
       hijyen: {
         baslik: "Titiz hijyen standartları",
@@ -81,7 +81,7 @@ const en: KurumsalSozluk = {
   meta: {
     baslik: "About us: pilaf production and catering · Hanedan Pilav",
     aciklama:
-      `Since ${KURULUS_YILI}, our Sultangazi kitchen in Istanbul: ${kapasiteEn(" ")} of daily production capacity, rigorous hygiene standards, and catering for companies and events.`,
+      `Since ${KURULUS_YILI}, our Sultangazi kitchen in Istanbul: pilaf cooked fresh every day, rigorous hygiene standards, and catering for companies and events.`,
   },
   baslik: {
     etiket: "About us",
@@ -91,14 +91,14 @@ const en: KurumsalSozluk = {
   hikaye: {
     baslik: "Traditional Flavor, Reliable Operations and a Corporate Future",
     paragraflar: [
-      "Founded in 1998, Hanedan Pilav has combined a traditional approach to flavor with modern production standards and grown into a long-trusted name in the food industry. With a daily production capacity of 1 ton and a strong logistics network covering all of Istanbul, we offer professional, sustainable, high-quality solutions to corporate companies, large events and our franchise partners. With a business model that puts flavor, hygiene and operational continuity first, we continue to give our investors and partners a reliable, efficient and long-term partnership across Istanbul.",
+      "Founded in 1998, Hanedan Pilav has combined a traditional approach to flavor with modern production standards and grown into a long-trusted name in the food industry. With pilaf cooked fresh every day and a strong logistics network covering all of Istanbul, we offer professional, sustainable, high-quality solutions to corporate companies, large events and our franchise partners. With a business model that puts flavor, hygiene and operational continuity first, we continue to give our investors and partners a reliable, efficient and long-term partnership across Istanbul.",
     ],
     kunye: {
       baslik: "Hanedan Pilav at a glance",
       kurulus: "Founded",
       merkez: "Headquarters",
-      kapasite: "Daily production capacity",
-      kapasiteDeger: metrikTon,
+      taze: "Pilaf cooked daily",
+      tazeDeger: "Fresh every day",
       hizmetAlani: "Service area",
       hizmetAlaniDeger: "Across Istanbul",
     },
@@ -108,7 +108,7 @@ const en: KurumsalSozluk = {
     maddeler: {
       uretim: {
         baslik: "High-capacity production",
-        metin: `Our daily production capacity of ${kapasiteEn()} covers our locations and large catering orders alike.`,
+        metin: "Our production capacity covers our locations and large catering orders alike.",
       },
       hijyen: {
         baslik: "Rigorous hygiene standards",

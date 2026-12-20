@@ -5,6 +5,7 @@ import { HaritaTanitim } from "~/components/anasayfa/HaritaTanitim.tsx";
 import { HikayeOzet } from "~/components/anasayfa/HikayeOzet.tsx";
 import { Hizmetler } from "~/components/anasayfa/Hizmetler.tsx";
 import { Kunye } from "~/components/anasayfa/Kunye.tsx";
+import { KurucuVideo } from "~/components/anasayfa/KurucuVideo.tsx";
 import { TopluYemek } from "~/components/anasayfa/TopluYemek.tsx";
 import { anasayfaSozluk } from "~/i18n/anasayfa.ts";
 import { merkezJsonLd } from "~/lib/jsonld.ts";
@@ -23,6 +24,7 @@ export default function Anasayfa() {
     <>
       <Acilis />
       <Kunye />
+      <KurucuVideo />
       <Hizmetler />
       <TopluYemek />
       <HikayeOzet />

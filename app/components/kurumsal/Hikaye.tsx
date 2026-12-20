@@ -13,7 +13,7 @@ export function Hikaye() {
   const kalemler = [
     { etiket: k.kurulus, deger: String(SITE.kurulusYili) },
     { etiket: k.merkez, deger: SITE.adres.ilce, yerel: true },
-    { etiket: k.kapasite, deger: k.kapasiteDeger(SITE.uretimKapasitesi.miktar) },
+    { etiket: k.taze, deger: k.tazeDeger },
     { etiket: k.hizmetAlani, deger: k.hizmetAlaniDeger },
   ];
   return (

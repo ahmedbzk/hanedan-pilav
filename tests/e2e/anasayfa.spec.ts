@@ -44,6 +44,7 @@ const SAYFALAR = [
 const BOLUMLER = [
   "acilis-baslik",
   "kunye-baslik",
+  "video-baslik",
   "hizmet-baslik",
   "toplu-yemek-baslik",
   "hikaye-baslik",
@@ -56,7 +57,7 @@ const bolum = (id: (typeof BOLUMLER)[number]) => `main section[aria-labelledby="
 
 for (const s of SAYFALAR) {
   test.describe(s.yol, () => {
-    test("meta, tek h1, sekiz bölüm referans sırasıyla ve atlamasız başlık hiyerarşisi", async ({ page }) => {
+    test("meta, tek h1, dokuz bölüm referans sırasıyla ve atlamasız başlık hiyerarşisi", async ({ page }) => {
       await page.goto(s.yol);
       await expect(page).toHaveTitle(s.baslik);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", s.aciklama);
@@ -84,7 +85,7 @@ for (const s of SAYFALAR) {
       const kunye = page.locator(bolum("kunye-baslik")).locator("dl");
       await expect(kunye.locator("dt")).toHaveCount(4);
       await expect(kunye).toContainText("1998");
-      await expect(kunye).toContainText(/1\s+ton/);
+      await expect(kunye).toContainText("Her gün taze");
       await expect(kunye).toContainText("Sultangazi");
     });
 

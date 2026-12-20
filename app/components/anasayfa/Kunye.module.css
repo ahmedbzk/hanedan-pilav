@@ -2,7 +2,7 @@
 .liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-block:clamp(40px,5vw,64px);padding-right:var(--fab-serit)}
 .kalem{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:12px;padding-inline:clamp(16px,2.2vw,36px);border-left:1px solid rgba(244,194,13,.28)}
 .kalem:first-child{padding-left:0;border-left:0}
-.kalem dd{font:800 clamp(38px,4.2vw,62px)/1 var(--slab);letter-spacing:-.01em;color:var(--sari);white-space:nowrap}
+.kalem dd{font:800 clamp(38px,4.2vw,62px)/1 var(--slab);letter-spacing:-.01em;color:var(--sari);text-wrap:balance}
 .kalem dt{font-size:15px;line-height:1.45;color:var(--soluk);max-width:17em}
 @media (max-width:899px){
   .liste{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}

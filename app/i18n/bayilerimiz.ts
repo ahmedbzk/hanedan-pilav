@@ -1,6 +1,5 @@
 import type { Dil } from "~/lib/rotalar.ts";
 import { useLang } from "./index.ts";
-import { metrikTon } from "./olgular.ts";
 
 const tr = {
   meta: {
@@ -58,8 +57,8 @@ const tr = {
     olgularBaslik: "Kısaca Hanedan Pilav",
     olgular: {
       kurulus: "Kuruluş",
-      kapasite: "Günlük üretim kapasitesi",
-      kapasiteDeger: (miktar: number) => `${miktar}\u00a0ton`,
+      taze: "Günlük pişirilen pilav",
+      tazeDeger: "Her gün taze",
       merkez: "Merkez",
       merkezDeger: "Sultangazi, İstanbul",
     },
@@ -141,8 +140,8 @@ const en: BayilerimizSozluk = {
     olgularBaslik: "Hanedan Pilav at a glance",
     olgular: {
       kurulus: "Founded",
-      kapasite: "Daily production capacity",
-      kapasiteDeger: metrikTon,
+      taze: "Pilaf cooked daily",
+      tazeDeger: "Fresh every day",
       merkez: "Headquarters",
       merkezDeger: "Sultangazi, Istanbul",
     },

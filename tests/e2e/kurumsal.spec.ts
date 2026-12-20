@@ -6,7 +6,7 @@ const SAYFALAR = [
   {
     yol: "/kurumsal",
     baslik: /^Kurumsal: pilav üretimi ve toplu yemek · Hanedan Pilav$/,
-    aciklama: /günlük 1 ton üretim kapasitesi/,
+    aciklama: /her gün taze pişirilen pilav/,
     teklifAdi: "Toplu Yemek Teklifi",
     teklifYolu: "/iletisim?konu=catering",
     bayilikYolu: "/bayilerimiz#bayimiz-olun",
@@ -14,7 +14,7 @@ const SAYFALAR = [
   {
     yol: "/en/about",
     baslik: /^About us: pilaf production and catering · Hanedan Pilav$/,
-    aciklama: /one metric ton of daily production capacity/,
+    aciklama: /pilaf cooked fresh every day/,
     teklifAdi: "Get a Catering Quote",
     teklifYolu: "/en/contact?topic=catering",
     bayilikYolu: "/en/locations#become-a-franchisee",

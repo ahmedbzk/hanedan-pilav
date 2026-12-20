@@ -1,4 +1,4 @@
-import { KURULUS_YILI, kapasiteTr, yilEki } from "./olgular.ts";
+import { KURULUS_YILI, yilEki } from "./olgular.ts";
 
 export const tr = {
   dil: { ad: "Türkçe", kisa: "TR", ogLocale: "tr_TR" },
@@ -35,7 +35,7 @@ export const tr = {
   alt: {
     slogan: "Lezzet Hanedanlığı",
     cumle: "pilav şubeleri, şube açma ve toplu yemek hizmeti.",
-    olgular: [`${yilEki(KURULUS_YILI, "den")} beri`, `Günlük ${kapasiteTr()} üretim`, "İstanbul geneli şube ağı"],
+    olgular: [`${yilEki(KURULUS_YILI, "den")} beri`, "Her gün taze pilav", "İstanbul geneli şube ağı"],
     merkez: "Merkez",
     yolTarifi: "Yol tarifi",
     sayfalar: "Sayfalar",

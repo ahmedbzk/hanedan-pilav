@@ -1,6 +1,6 @@
 import type { Dil } from "~/lib/rotalar.ts";
 import { useLang } from "./index.ts";
-import { KURULUS_YILI, kapasiteEn, kapasiteTr, yilEki } from "./olgular.ts";
+import { KURULUS_YILI, yilEki } from "./olgular.ts";
 
 const tr = {
   meta: {
@@ -12,17 +12,28 @@ const tr = {
     baslikBas: `Tavuklu nohutlu pilavda ${yilEki(KURULUS_YILI, "den")} beri`,
     baslikSon: "değişmeyen lezzet.",
     giris:
-      `Şubede tabak tabak, organizasyonda kazan kazan. Günlük ${kapasiteTr()} üretim kapasitesiyle şubelerimize ve kurumsal firmalara hizmet veriyoruz.`,
+      "Şubede tabak tabak, organizasyonda kazan kazan. Her gün taze pişirdiğimiz pilavla şubelerimize ve kurumsal firmalara hizmet veriyoruz.",
     teklif: "Toplu Yemek Teklifi",
   },
   kunye: {
     baslik: "Kısaca Hanedan Pilav",
     kurulus: "Kuruluş yılımız",
-    kapasite: "Günlük üretim kapasitesi",
-    kapasiteDeger: (miktar: number) => `${miktar}\u00a0ton`,
+    taze: "Günlük pişirilen tavuklu nohutlu pilav",
+    tazeDeger: "Her gün taze",
     ag: "Geneline yayılan şube ve lojistik ağı",
     agDeger: "İstanbul",
     merkez: "Merkezimiz",
+  },
+  video: {
+    etiket: "Kurucumuzdan",
+    baslik: "Hanedan Pilav’ı kurucumuzdan dinleyin.",
+    giris: "Mutfağımızı, üretimimizi ve kendi şubesini açmak isteyen girişimcilere neler sunduğumuzu yarım dakikada anlatıyor.",
+    konular: ["Tesisimiz ve günlük üretimimiz", "Hijyen ve kalite anlayışımız", "Şube açmak isteyen girişimcilere davetimiz"],
+    iletisim: "Bize ulaşın",
+    izle: "İzleyin",
+    videoEtiketi: "Hanedan Pilav tanıtım videosu: kurucumuz anlatıyor",
+    altyazi: "Sesi açarak izleyin.",
+    son: { baslik: "Bizimle iletişime geçin.", ara: "Ara", yeniden: "Yeniden izle" },
   },
   hizmetler: {
     baslik: "Esnaf samimiyeti, kurumsal düzen.",
@@ -59,7 +70,7 @@ const tr = {
       },
       kurumsal: {
         baslik: "Kurumsal toplu yemek",
-        metin: `Firmalara ve kurumlara, günlük ${kapasiteTr()} üretim kapasitemizle toplu yemek hizmeti.`,
+        metin: "Firmalara ve kurumlara, her gün taze pişirdiğimiz pilavla toplu yemek hizmeti.",
       },
       davet: {
         baslik: "Davet ve organizasyonlar",
@@ -114,17 +125,28 @@ const en: AnasayfaSozluk = {
   acilis: {
     baslikBas: "Chicken and chickpea pilaf, made the same way",
     baslikSon: `since ${KURULUS_YILI}.`,
-    giris: `By the plate or by the pot: ${kapasiteEn()} of daily capacity, serving our franchisees and corporate clients.`,
+    giris: "By the plate or by the pot: pilaf cooked fresh every day, serving our franchisees and corporate clients.",
     teklif: "Get a Catering Quote",
   },
   kunye: {
     baslik: "Hanedan Pilav at a glance",
     kurulus: "Founded",
-    kapasite: "Daily production capacity (metric ton)",
-    kapasiteDeger: (miktar) => `${miktar}\u00a0ton`,
+    taze: "Chicken and chickpea pilaf, cooked daily",
+    tazeDeger: "Fresh every day",
     ag: "Locations and logistics across the city",
     agDeger: "Istanbul",
     merkez: "Headquarters",
+  },
+  video: {
+    etiket: "From our founder",
+    baslik: "Hear about Hanedan Pilav from our founder.",
+    giris: "In half a minute: our kitchen, our production, and what we offer entrepreneurs who want to open their own location. In Turkish, with Turkish captions.",
+    konular: ["Our facility and daily production", "Our approach to hygiene and quality", "An invitation to future franchisees"],
+    iletisim: "Contact us",
+    izle: "Watch",
+    videoEtiketi: "Hanedan Pilav introduction video: our founder speaks (in Turkish)",
+    altyazi: "Turn the sound on to watch.",
+    son: { baslik: "Get in touch with us.", ara: "Call", yeniden: "Watch again" },
   },
   hizmetler: {
     baslik: "Local-shop warmth, corporate standards.",
@@ -161,7 +183,7 @@ const en: AnasayfaSozluk = {
       },
       kurumsal: {
         baslik: "Corporate catering",
-        metin: `Catering for companies and institutions, backed by ${kapasiteEn()} of daily production capacity.`,
+        metin: "Catering for companies and institutions, with pilaf cooked fresh every day.",
       },
       davet: {
         baslik: "Events and invitations",

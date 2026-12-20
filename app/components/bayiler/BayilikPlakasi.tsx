@@ -28,8 +28,8 @@ export function BayilikPlakasi() {
               <dd>{SITE.kurulusYili}</dd>
             </div>
             <div>
-              <dt>{o.kapasite}</dt>
-              <dd>{o.kapasiteDeger(SITE.uretimKapasitesi.miktar)}</dd>
+              <dt>{o.taze}</dt>
+              <dd>{o.tazeDeger}</dd>
             </div>
             <div>
               <dt>{o.merkez}</dt>

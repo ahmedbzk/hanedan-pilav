@@ -7,6 +7,7 @@
   AddType font/woff2 .woff2
   AddType application/manifest+json .webmanifest
   AddType image/x-icon .ico
+  AddType video/mp4 .mp4
   AddCharset UTF-8 .xml .txt .webmanifest
 </IfModule>
 
@@ -72,7 +73,7 @@ Options -Indexes
 </IfModule>
 ErrorDocument 404 /404.php
 
-# Önbellek: hash'li Vite çıktısı (js, css, yazı tipleri) 1 yıl immutable, HTML her seferinde doğrulanır, görseller 7 gün,
+# Önbellek: hash'li Vite çıktısı (js, css, yazı tipleri) 1 yıl immutable, HTML her seferinde doğrulanır, görseller ve video 7 gün,
 # sitemap/robots/manifest 1 saat (hash'siz, build ile değişir).
 <IfModule mod_headers.c>
   <FilesMatch "\.(js|css|woff2?)$">
@@ -81,7 +82,7 @@ ErrorDocument 404 /404.php
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico)$">
+  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico|mp4)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   <FilesMatch "\.(xml|txt|webmanifest)$">
